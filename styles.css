@@ -1,0 +1,170 @@
+/* Netflix-inspired color palette and animations */
+body {
+  background: linear-gradient(to bottom, #141414, #2d2d2d);
+  color: white;
+}
+.hero-bg {
+  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://via.placeholder.com/1920x1080?text=Hero+Image');
+  background-size: cover;
+  background-position: center;
+}
+.portfolio-item, .about-item {
+  transition: transform 0.3s ease, opacity 0.3s ease, box-shadow 0.3s ease;
+  opacity: 0;
+  transform: translateY(20px);
+}
+.portfolio-item.visible, .about-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.portfolio-item:hover, .about-item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(229, 9, 20, 0.5); /* Netflix red shadow */
+}
+.filter-btn {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.filter-btn.active {
+  background-color: #e50914; /* Netflix red */
+  color: white;
+}
+.filter-btn:hover {
+  background-color: #b20710;
+  color: white;
+}
+#lightbox {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.9);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+#lightbox.active {
+  display: flex;
+  animation: fadeIn 0.5s ease-out;
+}
+#lightbox-video {
+  width: 90vw; /* Responsive width */
+  max-width: 800px; /* Maximum width for larger screens */
+  aspect-ratio: 16 / 9; /* Maintain aspect ratio */
+  border: 2px solid #e50914;
+  animation: scaleIn 0.5s ease-out;
+}
+.portfolio-item video {
+  width: 100%;
+  height: 200px; /* Fixed height for consistency */
+  object-fit: cover; /* Ensure videos cover the area without distortion */
+  border-radius: 8px;
+}
+.cta-button {
+  background: #e50914;
+  transition: background-color 0.3s ease;
+}
+.cta-button:hover {
+  background: #b20710;
+}
+.text-gradient {
+  background: linear-gradient(to right, #e50914, #8b008b); /* Red to purple */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+/* Marquee styles */
+.marquee {
+  overflow: hidden;
+  white-space: nowrap;
+  width: 100%;
+  background: #d35057
+  backdrop-filter: blur(10px);
+  border-radius: 8px;
+  padding: 1rem 0;
+  margin-bottom: 2rem;
+}
+.marquee-line {
+  display: inline-block;
+  padding-left: 100%;
+  animation: marquee 15s linear infinite;
+  color: #da575e;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+/* Search input styles */
+.search-input {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid #e50914;
+  color: white;
+  padding: 0.75rem 0.75rem 0.75rem 2.5rem;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto 1rem;
+  transition: border-color 0.3s ease;
+}
+.search-input:focus {
+  outline: none;
+  border-color: #b20710;
+}
+#clear-search {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+@media (max-width: 640px) {
+  .portfolio-item, .about-item {
+    margin-bottom: 1rem;
+  }
+  .hero-bg {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://via.placeholder.com/640x360?text=Hero+Image');
+  }
+  .portfolio-item video {
+    height: 150px; /* Smaller height for mobile */
+  }
+  #lightbox-video {
+    width: 95vw; /* Slightly wider on mobile */
+    max-width: 100%; /* Full width on small screens */
+  }
+  .marquee-line {
+    font-size: 1rem;
+  }
+}
+
+/* Enhanced Netflix-like animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scaleIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+#home h2, #about h2, #portfolio h2, #contact h2 {
+  animation: fadeInDown 1s ease-out;
+}
+#home p, #about p, #portfolio p, #contact p {
+  animation: fadeIn 1.5s ease-out;
+}
+#home .cta-button {
+  animation: fadeInUp 2s ease-out;
+}
+
+
+
+
